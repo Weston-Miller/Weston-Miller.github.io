@@ -1,0 +1,610 @@
+/*******************************************************************************
+ * Preprint
+ *
+ * The site set like a well-typeset paper: one typeface, ink on paper, links
+ * that are underlined words instead of buttons, demos as figures with
+ * captions instead of a grid of cards, and publication years hanging in the
+ * margin as numerals.
+ *
+ * Colours and the serif stack live in _themes.scss. This file is deliberately
+ * plain CSS (custom properties, no nesting, no Sass variables). It loads after
+ * _base.scss, so a rule here with the same specificity as one there wins, and
+ * several selectors below are copied from _base.scss verbatim for that reason.
+ *
+ * Libertinus Serif (SIL OFL, see assets/fonts/libertinus/OFL.txt) is the
+ * upstream 7.051 release, subset to Latin plus the Greek and symbol ranges the
+ * prose uses, with its OpenType features kept: old-style and tabular figures,
+ * ligatures and small caps. Anything outside the subset falls through to
+ * Georgia.
+ ******************************************************************************/
+
+@font-face {
+  font-family: "Libertinus Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/libertinus/LibertinusSerif-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Libertinus Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/libertinus/LibertinusSerif-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Libertinus Serif";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/libertinus/LibertinusSerif-Semibold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Libertinus Serif";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/libertinus/LibertinusSerif-SemiboldItalic.woff2") format("woff2");
+}
+
+:root {
+  // One column of prose, about 65 characters of this face at 18px.
+  --measure: 36rem;
+}
+
+/* ---- Type ---------------------------------------------------------------- */
+
+// Libertinus sits small on the line, so the body is 18px, not 16.
+body {
+  font-family: var(--global-font-serif);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  font-kerning: normal;
+  // Old-style figures in running text ("day 800", "13,340 games"); anything
+  // that lines up in a column asks for lining + tabular below.
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--global-font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+// The page title is the one display moment: regular weight, large, a touch
+// tight. clamp() keeps a long demo title from taking three lines on a phone.
+.post .post-header .post-title {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.post article h2 {
+  font-size: 1.5rem;
+  margin: 0 0 0.9rem;
+}
+
+.post article h3 {
+  font-size: 1.25rem;
+}
+
+/* ---- Links --------------------------------------------------------------- */
+
+// A link is an underlined word. The underline is a softened version of the
+// link colour and firms up on hover, so a paragraph with three links in it
+// still reads as a paragraph.
+.post article a,
+.post-description a,
+footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--global-link-rule);
+}
+
+.post article a:hover,
+.post-description a:hover,
+footer a:hover {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+// Things that are links but should not wear the underline.
+.post article h2 a,
+.post article .social a,
+.post article a.demo-figure,
+.post article a.demo-mini-figure {
+  text-decoration: none;
+}
+
+.post article h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+.post article .social a:hover,
+.post article a.demo-figure:hover,
+.post article a.demo-mini-figure:hover {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+/* ---- Navigation ---------------------------------------------------------- */
+
+.navbar {
+  border-bottom: 1px solid var(--global-divider-color);
+  background-color: var(--global-bg-color);
+  opacity: 1;
+}
+
+// The brand carries font-weight-lighter from the template, hence !important.
+.navbar.navbar-light .navbar-brand {
+  font-family: var(--global-font-serif);
+  font-size: 1.3rem;
+  font-weight: 600 !important;
+  letter-spacing: 0;
+  color: var(--global-text-color);
+}
+
+.navbar.navbar-light .navbar-nav .nav-item .nav-link {
+  font-family: var(--global-font-serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--global-text-color);
+}
+
+.navbar.navbar-light .navbar-nav .nav-item .nav-link:hover {
+  color: var(--global-theme-color);
+}
+
+// The current page is underlined in the accent colour, not bolded and greened.
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link {
+  font-weight: 400;
+  color: var(--global-text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--global-theme-color);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.4em;
+}
+
+.navbar.navbar-light .navbar-nav .nav-item.active > .nav-link:hover {
+  color: var(--global-theme-color);
+}
+
+/* ---- Landing page -------------------------------------------------------- */
+
+@media (min-width: 576px) {
+  .profile {
+    width: 13rem;
+  }
+}
+
+.profile.float-right {
+  margin-left: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+// The photo is a photo, not a card: no lift, a barely-there corner.
+.profile img {
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+
+// The email stays monospace; it is an address, not prose.
+.profile .more-info {
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.profile .more-info p {
+  display: block;
+}
+
+// On a phone the template ran the photo at full width, ~340px of face above
+// the first word of text. Keep it above the text, but small. (Bootstrap's
+// .float-right utility is !important, hence the !important here.)
+@media (max-width: 575.98px) {
+  .profile.float-right {
+    float: none !important;
+    width: auto;
+    margin: 0 0 1.25rem;
+  }
+
+  .profile img {
+    max-width: 9rem;
+  }
+}
+
+// Sections are separated by space alone. The hairlines the template put above
+// each one are gone.
+.about-page .demos-section,
+.about-page article > h2,
+.about-page .social {
+  margin-top: 3.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.about-page .demos-section > h2 {
+  margin-top: 0;
+}
+
+.about-page .social {
+  text-align: left;
+}
+
+.social .contact-icons {
+  font-size: 1.6rem;
+}
+
+.social .contact-icons a {
+  margin-right: 0.9rem;
+}
+
+/* ---- Demos: figures with captions ---------------------------------------- */
+
+.demo-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+  max-width: var(--measure);
+  margin: 1.75rem 0 0;
+}
+
+@media (max-width: 575px) {
+  .demo-figures {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+a.demo-figure {
+  display: block;
+  color: var(--global-text-color);
+}
+
+a.demo-figure figure {
+  margin: 0;
+}
+
+// The drawing is ink on paper at rest, and turns accent-coloured (and draws
+// itself again) under the pointer or keyboard focus. The rest state is always
+// the finished drawing. The keyframes are shared with /demos/ (see _base.scss).
+a.demo-figure svg {
+  display: block;
+  width: 6.75rem;
+  height: auto;
+  margin: 0 0 0.8rem;
+  color: var(--global-text-color);
+}
+
+// Each drawing hard-codes a heavy stroke for its old 60px card; thin it for
+// the smaller plate. (The dashed guide line in the Catalan drawing has no
+// .draw class and keeps its own weight.)
+a.demo-figure svg g[stroke],
+a.demo-figure svg .draw {
+  stroke-width: 1.7;
+}
+
+a.demo-figure:hover svg,
+a.demo-figure:focus-visible svg {
+  color: var(--global-theme-color);
+}
+
+a.demo-figure:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 8px;
+}
+
+a.demo-figure figcaption {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--global-text-color);
+}
+
+a.demo-figure .demo-title {
+  font-weight: 600;
+}
+
+a.demo-figure:hover .demo-title,
+a.demo-figure:focus-visible .demo-title {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--global-theme-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a.demo-figure:hover svg .draw,
+  a.demo-figure:focus-visible svg .draw {
+    animation: demo-draw 0.85s ease forwards;
+  }
+
+  a.demo-figure:hover svg .nodes circle,
+  a.demo-figure:focus-visible svg .nodes circle {
+    animation: demo-pop 0.3s ease backwards;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(1),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(1) {
+    animation-delay: 0.49s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(2),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(2) {
+    animation-delay: 0.56s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(3),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(3) {
+    animation-delay: 0.63s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(4),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(4) {
+    animation-delay: 0.7s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(5),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(5) {
+    animation-delay: 0.77s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(6),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(6) {
+    animation-delay: 0.84s;
+  }
+
+  a.demo-figure:hover svg .nodes circle:nth-child(7),
+  a.demo-figure:focus-visible svg .nodes circle:nth-child(7) {
+    animation-delay: 0.91s;
+  }
+}
+
+/* ---- Publications: a bibliography ---------------------------------------- */
+
+.publications {
+  margin-top: 2rem;
+}
+
+// The year is a numeral in a margin, not a heading. It floats left of the
+// list that follows it (the <ol> becomes a block formatting context, so it
+// sits beside the float instead of under it). On a wide screen the numeral is
+// pulled out of the column into the page margin, right-aligned against the
+// text; below that it stays in a narrow gutter inside the column.
+.publications h2.bibliography {
+  float: left;
+  clear: left;
+  width: 3.5rem;
+  margin: 0.22rem 1rem 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--global-text-color-light);
+  font-family: var(--global-font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@media (min-width: 1100px) {
+  .publications h2.bibliography {
+    margin-left: -4.5rem;
+    margin-right: 0;
+    text-align: right;
+  }
+}
+
+.publications ol.bibliography {
+  overflow: hidden;
+  margin: 0;
+}
+
+.publications ol.bibliography li {
+  max-width: var(--measure);
+  margin-bottom: 2.4rem;
+}
+
+// With the thumbnail column off, each entry is a single full-width cell.
+.publications ol.bibliography li .row {
+  margin: 0;
+}
+
+.publications ol.bibliography li .row > div {
+  flex: 0 0 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+.publications ol.bibliography li .title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.publications ol.bibliography li .author a {
+  border-bottom: 0;
+}
+
+.publications ol.bibliography li .author a:hover {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+// "Weston Miller" in the author list: set in semibold, not underlined.
+.publications ol.bibliography li .author > em {
+  border-bottom: 0;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.publications ol.bibliography li .periodical {
+  color: var(--global-text-color-light);
+}
+
+// The buttons are words. They keep their class names (the abstract and bibtex
+// toggles are bound to them) and lose everything else.
+.publications ol.bibliography li .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.25rem;
+  margin-top: 0.7rem;
+}
+
+.publications ol.bibliography li .links a.btn {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--global-theme-color);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--global-link-rule);
+  cursor: pointer;
+}
+
+.publications ol.bibliography li .links a.btn:hover,
+.publications ol.bibliography li .links a.btn:focus-visible {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--global-theme-color);
+  text-decoration-color: currentColor;
+}
+
+.publications ol.bibliography li .hidden {
+  font-size: 1rem;
+}
+
+.publications ol.bibliography li .hidden p {
+  margin: 0.9rem 0 0;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.publications ol.bibliography li div.abstract.hidden,
+.publications ol.bibliography li div.abstract.hidden.open {
+  border: 0;
+}
+
+/* ---- Footer -------------------------------------------------------------- */
+
+// A line at the end of the page, not a slab. (footer_fixed is off in
+// _config.yml, so this is the footer that renders.)
+footer.sticky-bottom {
+  padding-top: 2rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--global-divider-color);
+  background: none;
+  font-size: 0.9rem;
+}
+
+footer.sticky-bottom .container {
+  text-align: left;
+  color: var(--global-text-color-light);
+  font-variant-numeric: lining-nums;
+}
+
+// The blanket `span { color }` at the top of _base.scss would otherwise paint
+// the year and the "last updated" date in the page ink.
+footer.sticky-bottom span {
+  color: inherit;
+}
+
+/* ---- Demos index --------------------------------------------------------- */
+
+// Captions were 12px at 70% opacity -- fine in a 16px sans, too small in a
+// face with a low x-height.
+.demo-mini .demo-mini-caption {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 1;
+  color: var(--global-text-color-light);
+}
+
+.post-description {
+  font-size: 1rem;
+  color: var(--global-text-color-light);
+}
+
+/* ---- CV ------------------------------------------------------------------ */
+
+// The sections were raised cards. They are now plain sections: a heading and
+// a list. Several of these fight Bootstrap utilities that carry !important
+// (p-3, text-uppercase, font-weight-*), so they need it too.
+.cv .card {
+  margin-top: 2.5rem !important;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.cv .card .card-title {
+  font-size: 1.5rem;
+  font-weight: 600 !important;
+  margin-bottom: 0.9rem;
+}
+
+// Dates are text, not badges: lining tabular numerals in graphite.
+.cv .card .list-group-item .badge {
+  min-width: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 1rem;
+  font-weight: 400 !important;
+  text-align: left;
+  text-transform: none !important;
+  white-space: normal;
+}
+
+/* ---- Numerals that line up ------------------------------------------------ */
+
+.cv .badge,
+.date-column {
+  font-variant-numeric: lining-nums tabular-nums;
+}

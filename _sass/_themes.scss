@@ -3,18 +3,22 @@
  ******************************************************************************/
 
 :root {
-  --global-bg-color: #{$white-color};
+  // Paper and ink. The ink is a green-black rather than neutral black, and the
+  // accent is the site's own green taken down far enough to read as link text
+  // (#009f06 on white is about 3.3:1; this is about 6.5:1). See _preprint.scss.
+  --global-bg-color: #fefefc;
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$green-color-dark};
-  --global-hover-color: #{$green-color-dark};
+  --global-text-color: #1a1f1c;
+  --global-text-color-light: #59635d;
+  --global-theme-color: #0e6b3b;
+  --global-hover-color: #0a5530;
+  --global-link-rule: rgba(14, 107, 59, 0.4);
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
   --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-divider-color: rgba(26, 31, 28, 0.14);
   --global-card-bg-color: #{$white-color};
   --global-highlight-color: #{$red-color-dark};
   --global-back-to-top-bg-color: rgba(#{red($black-color)}, #{green($black-color)}, #{blue($black-color)}, 0.4);
@@ -26,7 +30,7 @@
   // already picked for its formulas, so promoting it here makes the rest of the
   // site read in the voice that page had chosen for itself. These do not vary
   // by theme, so they are defined once, in :root only.
-  --global-font-serif: Georgia, "Times New Roman", Times, serif;
+  --global-font-serif: "Libertinus Serif", Georgia, "Times New Roman", Times, serif;
   --global-font-sans: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   // Small-caps section labels, lifted from that page's .tabgroup / .bandlab.
@@ -87,19 +91,21 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #{$grey-color-dark};
+  // A chalkboard: slate green, chalk text, a pale mint for links.
+  --global-bg-color: #1b2722;
   --global-code-bg-color: #{$code-bg-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$green-color-dark};
-  --global-hover-color: #{$green-color-dark};
+  --global-text-color: #e6eae3;
+  --global-text-color-light: #9fb0a6;
+  --global-theme-color: #8fd0a6;
+  --global-hover-color: #b4e3c5;
+  --global-link-rule: rgba(143, 208, 166, 0.45);
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};
   --global-footer-link-color: #{$black-color};
   --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{$grey-900};
+  --global-divider-color: rgba(230, 234, 227, 0.18);
+  --global-card-bg-color: #22302a;
   --global-back-to-top-bg-color: rgba(#{red($white-color)}, #{green($white-color)}, #{blue($white-color)}, 0.5);
   --global-back-to-top-text-color: #{$black-color};
   --global-newsletter-bg-color: #{$grey-color-light};
