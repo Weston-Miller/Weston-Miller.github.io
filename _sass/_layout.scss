@@ -71,6 +71,15 @@ body {
   }
 }
 
+// The demo pages draw lattices of their own (lattice polygons, point grids), and
+// on white the background dots read as more of the same figure. In light mode
+// those pages get no dots, only the header vignette; dark mode keeps them. The
+// variable is set on body, so it beats the html-level theme and mobile values
+// whatever their source order.
+html[data-theme="light"] body:has(#cayley-app, #eh-app, #gd, .rc) {
+  --global-lattice-color: transparent;
+}
+
 body.fixed-top-nav {
   // Add some padding for the nav-bar.
   padding-top: 56px;

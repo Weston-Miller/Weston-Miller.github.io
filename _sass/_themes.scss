@@ -41,8 +41,11 @@
   // just in alpha. A 1px dot dark enough to read on white looks like a
   // pinprick; on white the dot has to get bigger as well as darker, while on
   // #1c1c1d a 1px dot at a low alpha reads fine.
-  --global-lattice-color: rgba(0, 0, 0, 0.15);
-  --global-lattice-dot: 1.5px;
+  // Light was .15 / 1.5px and read as busy once the page became a typeset
+  // column (the dots land between the lines of text); .085 / 1.25px is the
+  // quietest that still shows as a ground. Dark is left as it was.
+  --global-lattice-color: rgba(0, 0, 0, 0.085);
+  --global-lattice-dot: 1.25px;
   --global-vignette-color: rgba(0, 0, 0, 0.035);
 
   --global-tip-block: #42b983;
@@ -185,7 +188,7 @@ html[data-theme-setting="light"] {
 // specificity, so html[data-theme="dark"] here only wins on source order.
 @media (max-width: 768px) {
   :root {
-    --global-lattice-color: rgba(0, 0, 0, 0.09);
+    --global-lattice-color: rgba(0, 0, 0, 0.07);
     --global-lattice-dot: 1px;
   }
 
