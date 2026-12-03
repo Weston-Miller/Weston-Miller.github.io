@@ -51,7 +51,7 @@ description: "Interactive companion to Graded Ehrhart theory for hypersimplices.
 #gd svg#cv .mlab{fill:var(--muted); font-weight:600;}
 #gd svg#cv .vtx{fill:var(--bg); fill:var(--vfill); stroke:var(--accent); stroke-width:2.4;}
 #gd svg#cv .vtx.sel{stroke-width:4;}
-#gd svg#cv text{fill:var(--accent); font-family:inherit; font-weight:700;}
+#gd svg#cv text{fill:var(--accent); font-family:inherit; font-weight:700; font-variant-numeric:lining-nums;}
 #gd #spares{display:flex; gap:7px; align-items:center; justify-content:center; flex-wrap:wrap;
           margin:.5rem auto 0; max-width:560px; font-size:.8rem; color:var(--muted);}
 #gd #spares .sp{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px;
@@ -1532,7 +1532,7 @@ def basis_view(edges, l, m, n):
     if(collapse) G.forEach(g=>{
       if(g.count>1)
         s+=`<rect class="mlabbg" x="${g.mid[0]-11}" y="${g.mid[1]-9}" width="22" height="18" rx="4"/>`
-          +`<text class="mlab" x="${g.mid[0]}" y="${g.mid[1]+4}" text-anchor="middle" font-size="11">&times;${g.count}</text>`;
+          +`<text class="mlab" x="${g.mid[0]}" y="${g.mid[1]+3.4}" text-anchor="middle" font-size="11">&times;${g.count}</text>`;
     });
     return s;
   }
@@ -1542,7 +1542,7 @@ def basis_view(edges, l, m, n):
     Q.forEach((v,i)=>{
       const tint = (overlay==='blocks' && A && A.blocks.length>1) ? ` style="stroke:${BLOCKHUE(A.block[i])}"` : '';
       s+=`<circle class="vtx${i===sel?' sel':''}"${tint} cx="${v[0]}" cy="${v[1]}" r="${R}"/>`
-        +`<text x="${v[0]}" y="${v[1]+4}" text-anchor="middle" font-size="12">${i+1}</text>`;
+        +`<text x="${v[0]}" y="${v[1]+3.7}" text-anchor="middle" font-size="12">${i+1}</text>`;
       if(overlay==='blocks' && A){
         const d=A.deg[i], m=+$('mval').value;
         s+=`<text class="deflab" x="${v[0]}" y="${v[1]-R-5}" text-anchor="middle" font-size="10">${m-d}</text>`;
