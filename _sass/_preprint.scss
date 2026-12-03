@@ -608,3 +608,98 @@ footer.sticky-bottom span {
 .date-column {
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+/* ---- Print ---------------------------------------------------------------- */
+
+// The page is already set like a paper, so printing it should look like one:
+// white stock, black ink, no chrome, and no texture (the lattice is dropped in
+// _layout.scss). The CV is the page that actually gets printed, so it gets the
+// extra care: entries do not split across pages, and link targets are spelled
+// out because a printed page cannot be clicked.
+@page {
+  margin: 1.8cm 2cm;
+}
+
+@media print {
+  html,
+  html[data-theme="light"],
+  html[data-theme="dark"] {
+    --global-bg-color: #fff;
+    --global-text-color: #000;
+    --global-text-color-light: #3d4540;
+    --global-theme-color: #0a5530;
+    --global-hover-color: #0a5530;
+    --global-link-rule: rgba(0, 0, 0, 0.35);
+    --global-divider-color: rgba(0, 0, 0, 0.25);
+    --measure: none;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #fff;
+    color: #000;
+    padding-top: 0;
+  }
+
+  #navbar,
+  #toc-sidebar,
+  #progress,
+  #back-to-top,
+  footer,
+  .post-header .float-right,
+  .cv i.fa-solid,
+  .cv i.fa-regular {
+    display: none !important;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  // Pages with a table-of-contents sidebar keep it in a 3-column slot; with the
+  // sidebar hidden, let the text take the whole width.
+  .row > .col-sm-3:has(#toc-sidebar) {
+    display: none;
+  }
+
+  .row > .col-sm-9 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .post .post-header .post-title {
+    font-size: 22pt;
+    margin-bottom: 0.25rem;
+  }
+
+  .cv .card {
+    margin-top: 1.1rem !important;
+  }
+
+  .cv .card .card-title {
+    font-size: 13pt;
+    margin-bottom: 0.4rem;
+    break-after: avoid;
+  }
+
+  .cv .list-group-item,
+  .cv .card .list-group-item {
+    break-inside: avoid;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .cv .badge {
+    font-size: 10.5pt;
+  }
+
+  // Spell out where external links go; leave in-page and mailto links alone.
+  .cv a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--global-text-color-light);
+    overflow-wrap: anywhere;
+  }
+}
