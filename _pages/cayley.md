@@ -99,6 +99,11 @@ description: "Interactive companion to An elaborate new proof of Cayley's formul
    15px column padding are properties I do not set, so neutralise them explicitly. */
 #cayley-app .row{display:flex; gap:14px; align-items:flex-start; margin:10px 0 0; flex-wrap:wrap;}
 #cayley-app .row .col{flex:1; min-width:260px; padding-left:0; padding-right:0; max-width:none;}
+/* The rule above zeroes Bootstrap's column padding, but it is more specific than
+   .panel-box, so a column that is also a card lost its side padding and its text
+   sat against the border.  Restore the card's own padding for that case. */
+#cayley-app .row .col.panel-box{padding-left:1rem; padding-right:1rem;}
+@media (max-width:575.98px){ #cayley-app .row .col.panel-box{padding-left:.65rem; padding-right:.65rem;} }
 #cayley-app .row.wide .col{flex:1 0 100%;}
 
 /* the drawing, styled like the graph canvas on the demos page */
