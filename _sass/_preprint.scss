@@ -609,6 +609,12 @@ footer.sticky-bottom span {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+// Numbers inside drawings (vertex labels, edge multiplicities) are set lining:
+// they are centred on a circle, and old-style digits have no common middle.
+svg text {
+  font-variant-numeric: lining-nums;
+}
+
 /* ---- Print ---------------------------------------------------------------- */
 
 // The page is already set like a paper, so printing it should look like one:

@@ -99,13 +99,18 @@ description: "Interactive companion to An elaborate new proof of Cayley's formul
    15px column padding are properties I do not set, so neutralise them explicitly. */
 #cayley-app .row{display:flex; gap:14px; align-items:flex-start; margin:10px 0 0; flex-wrap:wrap;}
 #cayley-app .row .col{flex:1; min-width:260px; padding-left:0; padding-right:0; max-width:none;}
+/* The rule above zeroes Bootstrap's column padding, but it is more specific than
+   .panel-box, so a column that is also a card lost its side padding and its text
+   sat against the border.  Restore the card's own padding for that case. */
+#cayley-app .row .col.panel-box{padding-left:1rem; padding-right:1rem;}
+@media (max-width:575.98px){ #cayley-app .row .col.panel-box{padding-left:.65rem; padding-right:.65rem;} }
 #cayley-app .row.wide .col{flex:1 0 100%;}
 
 /* the drawing, styled like the graph canvas on the demos page */
 #cayley-app .canvas{border:1px solid var(--line); border-radius:12px; background:var(--panel);
   padding:.4rem; margin:0 auto;}
 #cayley-app .canvas svg{display:block; margin:0 auto; width:100%; height:auto;}
-#cayley-app svg text{font-family:inherit;}
+#cayley-app svg text{font-family:inherit; font-variant-numeric:lining-nums;}
 
 /* factorization and sequences */
 #cayley-app .fact{line-height:2.1; word-spacing:.15em; font-family:ui-monospace,Menlo,Consolas,monospace;
@@ -734,7 +739,7 @@ function renderTree(n, edges, opts){
       out += `<line x1="${(P(v).x+(r+1)*Math.cos(th)).toFixed(1)}" y1="${(P(v).y+(r+1)*Math.sin(th)).toFixed(1)}" `
            + `x2="${(P(v).x+(r+fs*0.45)*Math.cos(th)).toFixed(1)}" y2="${(P(v).y+(r+fs*0.45)*Math.sin(th)).toFixed(1)}" `
            + `stroke="var(--green)" stroke-width="1" opacity=".75"/>`;
-      out += `<text x="${px.toFixed(1)}" y="${(py+fs*0.35).toFixed(1)}" font-size="${(fs*0.85).toFixed(1)}" `
+      out += `<text x="${px.toFixed(1)}" y="${(py+fs*0.31).toFixed(1)}" font-size="${(fs*0.85).toFixed(1)}" `
            + `fill="var(--green)" text-anchor="middle" font-weight="${hot?700:600}" `
            + `opacity="${hot?1:.9}">${txt}</text>`;
     }
@@ -759,7 +764,7 @@ function renderTree(n, edges, opts){
     out += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" `
          + `fill="${isRoot?'var(--purplefill)':'var(--vfill)'}" `
          + `stroke="${isRoot?'var(--purple)':'var(--accent)'}" stroke-width="${isRoot?4:2.4}"/>`;
-    out += `<text x="${p.x.toFixed(1)}" y="${(p.y+fs*0.36).toFixed(1)}" font-size="${fs}" text-anchor="middle" `
+    out += `<text x="${p.x.toFixed(1)}" y="${(p.y+fs*0.31).toFixed(1)}" font-size="${fs}" text-anchor="middle" `
          + `fill="${isRoot?'var(--purple)':'var(--accent)'}" font-weight="700">${v}</text>`;
   }
 
