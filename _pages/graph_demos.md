@@ -18,7 +18,7 @@ description: "Interactive companion to Graded Ehrhart theory for hypersimplices.
          --blue:var(--global-theme-color,#009f06); --bluebg:rgba(0,159,6,0.08);
          --edge:#8a8a84; --vfill:color-mix(in srgb, var(--accent) 18%, var(--bg)); --radius:6px;}
 #gd *{box-sizing:border-box;}
-#gd{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+#gd{font-family:var(--global-font-serif,Georgia,"Times New Roman",serif); font-size:1.05rem;
         color:var(--ink); background:transparent; line-height:1.55; margin:0;}
 #gd .wrap{max-width:900px; margin:0 auto; padding:1.5rem 1.25rem 4rem;}
 #gd h1{font-size:2rem; font-weight:700; margin:.2rem 0 .5rem; line-height:1.2;}
