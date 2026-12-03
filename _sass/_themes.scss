@@ -31,7 +31,7 @@
   // site read in the voice that page had chosen for itself. These do not vary
   // by theme, so they are defined once, in :root only.
   --global-font-serif: "Libertinus Serif", Georgia, "Times New Roman", Times, serif;
-  --global-font-sans: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --global-font-sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   // Small-caps section labels, lifted from that page's .tabgroup / .bandlab.
   --global-label-color: var(--global-text-color-light);
