@@ -41,7 +41,7 @@ description: "Draw a lattice polygon or pick a slice of the cube, and get its Eh
   --dg7:var(--int);
 }
 #eh-app *{box-sizing:border-box;}
-#eh-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+#eh-app{font-family:var(--global-font-serif,Georgia,"Times New Roman",serif); font-size:1.05rem;
   color:var(--ink); background:transparent; line-height:1.55; margin:0;}
 #eh-app .wrap{max-width:100%; margin:0 auto; padding:0.4rem 0 2.5rem;}
 #eh-app h1{font-size:2rem; font-weight:700; margin:.2rem 0 .5rem; line-height:1.2;}

@@ -41,10 +41,12 @@ hide_description: true # the page has its own intro; this is for search and link
   --prose:#40454c;
   --shade:#e9eaec;
   --shadow:none;
-  /* Prose and UI in the site's stack (al-folio declares no webfont, so this is
-     what Bootstrap gives it).  Serif is for mathematics only. */
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",Times,serif;
+  /* Prose, UI and mathematics all take the site's serif (--global-font-serif,
+     Libertinus; Georgia if it is missing), so the demo reads as one voice with
+     the page around it.  Both names are kept because the rules below use them
+     to say "label" and "formula"; monospace stays for data. */
+  --sans:var(--global-font-serif,Georgia,"Times New Roman",Times,serif);
+  --serif:var(--global-font-serif,Georgia,"Times New Roman",Times,serif);
   --mono:"Iosevka Fixed",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 html[data-theme="dark"]{

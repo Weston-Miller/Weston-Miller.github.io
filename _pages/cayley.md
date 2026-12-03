@@ -33,7 +33,7 @@ description: "Interactive companion to An elaborate new proof of Cayley's formul
   --purplefill:color-mix(in srgb, #9400d3 20%, var(--bg));
 }
 #cayley-app *{box-sizing:border-box;}
-#cayley-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+#cayley-app{font-family:var(--global-font-serif,Georgia,"Times New Roman",serif); font-size:1.05rem;
   color:var(--ink); background:transparent; line-height:1.55; margin:0;}
 #cayley-app .wrap{max-width:100%; margin:0 auto; padding:0.4rem 0 2.5rem;}
 #cayley-app h1{font-size:2rem; font-weight:700; margin:.2rem 0 .5rem; line-height:1.2;}

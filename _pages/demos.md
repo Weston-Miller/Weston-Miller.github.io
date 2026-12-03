@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /demos/
-title: demos
+title: Demos
 description: Interactive companions to my papers, and a playground for the theory behind them. Each one runs a construction on an example you choose.
 nav: true
 nav_order: 3

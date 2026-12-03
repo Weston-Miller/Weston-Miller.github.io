@@ -1367,34 +1367,11 @@ ninja-keys::part(ninja-input-wrapper) {
 .post article ol,
 .post article blockquote,
 .gloss {
-  max-width: 70ch;
+  max-width: var(--measure);
 }
 
-// Headings and metadata stay sans -- a sans display face over serif text is
-// the pairing here, and it also leaves the h1 (which lives in .post-header,
-// outside article) matching the h2s below it rather than clashing with them.
-// So: prose is serif, everything that labels or names something is not.
-// The publication title also gains a little weight -- at 16px/400 beside a
-// 16px serif gloss it was not leading its own entry.
-.publications .title {
-  font-weight: 500;
-}
-
-.post article h1,
-.post article h2,
-.post article h3,
-.post article h4,
-.post article h5,
-.post article h6,
-.post article .demo-title,
-.publications .title,
-.publications .author,
-.publications .periodical,
-.publications .links,
-.post article .badge,
-.post article .btn {
-  font-family: var(--global-font-sans);
-}
+// (The old sans-for-headings-and-metadata pairing lived here. The site is now
+// set in one typeface, so that rule is gone; see _preprint.scss.)
 
 // ---------------------------------------------------------------------------
 // Shared vocabulary promoted out of the demo pages
@@ -1458,80 +1435,8 @@ ninja-keys::part(ninja-input-wrapper) {
   }
 }
 
-// Demo strip on the landing page
-.demo-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 2rem;
-
-  .demo-card {
-    display: block;
-    padding: 1rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 6px;
-    background-color: var(--global-card-bg-color);
-    color: var(--global-text-color);
-    text-decoration: none;
-    transition:
-      border-color 0.2s ease,
-      transform 0.2s ease;
-
-    &:hover {
-      border-color: var(--global-theme-color);
-      transform: translateY(-2px);
-      text-decoration: none;
-    }
-
-    svg {
-      display: block;
-      width: 100%;
-      height: 60px;
-      color: var(--global-theme-color);
-      margin-bottom: 0.6rem;
-    }
-
-    // Hovering (or tabbing to) a card redraws its icon: strokes draw
-    // themselves in order, then the vertices arrive. Static otherwise — the
-    // rest state is the finished drawing, never a blank card.
-    // Every animated stroke carries pathLength="100", so one keyframe pair
-    // works for all three icons whatever their real geometry.
-    &:hover,
-    &:focus-visible {
-      svg .draw {
-        animation: demo-draw 0.85s ease forwards;
-      }
-
-      svg .nodes circle {
-        animation: demo-pop 0.3s ease backwards;
-
-        // Must come after the shorthand above: `animation:` resets
-        // animation-delay, so a delay set anywhere else is discarded.
-        // Eight covers the largest icon (the Ehrhart triangle's 7 points);
-        // a card with fewer vertices simply leaves the tail unmatched.
-        @for $i from 1 through 8 {
-          &:nth-child(#{$i}) {
-            animation-delay: 0.42s + 0.07 * $i;
-          }
-        }
-      }
-    }
-
-    .demo-title {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-
-    .demo-note {
-      display: block;
-      font-size: 0.85rem;
-      opacity: 0.75;
-      line-height: 1.4;
-    }
-  }
-}
-
+// The landing-page demos are figures with captions now (.demo-figures in
+// _preprint.scss). The draw-on keyframes below are shared with /demos/.
 @keyframes demo-draw {
   from {
     stroke-dasharray: 100;
@@ -1551,16 +1456,6 @@ ninja-keys::part(ninja-input-wrapper) {
 
   to {
     opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .demo-card:hover,
-  .demo-card:focus-visible {
-    svg .draw,
-    svg .nodes circle {
-      animation: none;
-    }
   }
 }
 
