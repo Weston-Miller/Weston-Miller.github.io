@@ -136,7 +136,6 @@
 
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
-<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
 
 <!-- Code Syntax Highlighting -->
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
@@ -151,6 +150,8 @@
 
   <link rel="shortcut icon" href="/assets/img/pi.svg?dc478491a1c0509830705bb2a0df45fe">
 
+<link rel="preload" href="/assets/fonts/libertinus/LibertinusSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libertinus/LibertinusSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
 <link rel="canonical" href="https://westonamiller.com/ehrhart/">
 
@@ -176,7 +177,7 @@
   </head>
 
   <!-- Body -->
-  <body class="fixed-top-nav ">
+  <body class="fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -202,7 +203,7 @@
 
           <!-- About -->
           <li class="nav-item ">
-            <a class="nav-link" href="/">about
+            <a class="nav-link" href="/">About
               
             </a>
           </li>
@@ -237,7 +238,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/research/">research
+                  <a class="nav-link" href="/research/">Research
                     
                   </a>
                 </li>
@@ -249,7 +250,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/demos/">demos
+                  <a class="nav-link" href="/demos/">Demos
                     
                   </a>
                 </li>
@@ -261,7 +262,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/cv/">cv
+                  <a class="nav-link" href="/cv/">CV
                     
                   </a>
                 </li>
@@ -338,7 +339,7 @@
   --dg7:var(--int);
 }
 #eh-app *{box-sizing:border-box;}
-#eh-app{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+#eh-app{font-family:var(--global-font-serif,Georgia,"Times New Roman",serif); font-size:1.05rem;
   color:var(--ink); background:transparent; line-height:1.55; margin:0;}
 #eh-app .wrap{max-width:100%; margin:0 auto; padding:0.4rem 0 2.5rem;}
 #eh-app h1{font-size:2rem; font-weight:700; margin:.2rem 0 .5rem; line-height:1.2;}
@@ -2274,8 +2275,10 @@ draw();
 
     <!-- Footer -->
     
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    
+
+    <div class="container">
       © Copyright <span data-local-year>2026</span>
       Weston
       A.
@@ -2283,7 +2286,7 @@ draw();
 
       
       
-        Last updated: <span data-local-date="1796199815">December 02, 2026</span>.
+        Last updated: <span data-local-date="1796257621">December 03, 2026</span>.
       
     </div>
   </footer>
@@ -2571,27 +2574,27 @@ draw();
     // add the home and posts menu items
     ninja.data = [{
         id: "nav-about",
-        title: "about",
+        title: "About",
         section: "Navigation",
         handler: () => {
           window.location.href = "/";
         },
       },{id: "nav-research",
-              title: "research",
+              title: "Research",
               description: "",
               section: "Navigation",
               handler: () => {
                 window.location.href = "/research/";
               },
             },{id: "nav-demos",
-              title: "demos",
+              title: "Demos",
               description: "Interactive companions to my papers, and a playground for the theory behind them. Each one runs a construction on an example you choose.",
               section: "Navigation",
               handler: () => {
                 window.location.href = "/demos/";
               },
             },{id: "nav-cv",
-              title: "cv",
+              title: "CV",
               description: "",
               section: "Navigation",
               handler: () => {

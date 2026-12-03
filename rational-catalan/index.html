@@ -136,7 +136,6 @@
 
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="/assets/css/academicons.min.css?f0b7046b84e425c55f3463ac249818f5">
-<link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
 
 <!-- Code Syntax Highlighting -->
 <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light">
@@ -151,6 +150,8 @@
 
   <link rel="shortcut icon" href="/assets/img/pi.svg?dc478491a1c0509830705bb2a0df45fe">
 
+<link rel="preload" href="/assets/fonts/libertinus/LibertinusSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/libertinus/LibertinusSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
 <link rel="canonical" href="https://westonamiller.com/rational-catalan/">
 
@@ -176,7 +177,7 @@
   </head>
 
   <!-- Body -->
-  <body class="fixed-top-nav ">
+  <body class="fixed-top-nav sticky-bottom-footer">
     <!-- Header -->
     <header>
   <!-- Nav Bar -->
@@ -202,7 +203,7 @@
 
           <!-- About -->
           <li class="nav-item ">
-            <a class="nav-link" href="/">about
+            <a class="nav-link" href="/">About
               
             </a>
           </li>
@@ -239,7 +240,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/research/">research
+                  <a class="nav-link" href="/research/">Research
                     
                   </a>
                 </li>
@@ -251,7 +252,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/demos/">demos
+                  <a class="nav-link" href="/demos/">Demos
                     
                   </a>
                 </li>
@@ -263,7 +264,7 @@
                 
                 <li class="nav-item ">
                   
-                  <a class="nav-link" href="/cv/">cv
+                  <a class="nav-link" href="/cv/">CV
                     
                   </a>
                 </li>
@@ -347,10 +348,12 @@
   --prose:#40454c;
   --shade:#e9eaec;
   --shadow:none;
-  /* Prose and UI in the site's stack (al-folio declares no webfont, so this is
-     what Bootstrap gives it).  Serif is for mathematics only. */
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif;
-  --serif:Georgia,"Times New Roman",Times,serif;
+  /* Prose, UI and mathematics all take the site's serif (--global-font-serif,
+     Libertinus; Georgia if it is missing), so the demo reads as one voice with
+     the page around it.  Both names are kept because the rules below use them
+     to say "label" and "formula"; monospace stays for data. */
+  --sans:var(--global-font-serif,Georgia,"Times New Roman",Times,serif);
+  --serif:var(--global-font-serif,Georgia,"Times New Roman",Times,serif);
   --mono:"Iosevka Fixed",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 html[data-theme="dark"]{
@@ -2203,8 +2206,10 @@ readHash();
 
     <!-- Footer -->
     
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    
+
+    <div class="container">
       © Copyright <span data-local-year>2026</span>
       Weston
       A.
@@ -2212,7 +2217,7 @@ readHash();
 
       
       
-        Last updated: <span data-local-date="1796199816">December 02, 2026</span>.
+        Last updated: <span data-local-date="1796257622">December 03, 2026</span>.
       
     </div>
   </footer>
@@ -2500,27 +2505,27 @@ readHash();
     // add the home and posts menu items
     ninja.data = [{
         id: "nav-about",
-        title: "about",
+        title: "About",
         section: "Navigation",
         handler: () => {
           window.location.href = "/";
         },
       },{id: "nav-research",
-              title: "research",
+              title: "Research",
               description: "",
               section: "Navigation",
               handler: () => {
                 window.location.href = "/research/";
               },
             },{id: "nav-demos",
-              title: "demos",
+              title: "Demos",
               description: "Interactive companions to my papers, and a playground for the theory behind them. Each one runs a construction on an example you choose.",
               section: "Navigation",
               handler: () => {
                 window.location.href = "/demos/";
               },
             },{id: "nav-cv",
-              title: "cv",
+              title: "CV",
               description: "",
               section: "Navigation",
               handler: () => {
